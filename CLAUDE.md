@@ -113,6 +113,14 @@ attempt is heading somewhere wrong, don't hand over the answer immediately.
   real-time scaffolding while the user is actively working a question;
   review happens after they've committed to an answer.
 
+## Git workflow
+
+**Work directly on `main`; do not create new branches for this repo.** It is a
+personal study repo, not a team project, so per-notebook branches and PRs add
+overhead for no benefit (changed 2026-12-01). Commit to `main` and push when
+asked. The old `notebook-16-knn` and `refactor/project-mode` branches are
+history only.
+
 ## Repo layout
 
 ```
