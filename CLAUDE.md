@@ -124,7 +124,10 @@ understand_ml_stats/
 │   ├── paths.py                   # DATA_DIR etc., resolved from the package location
 │   ├── data.py                    # load_ames, load_returns, load_factors, load_universe,
 │   │                              # load_churn, load_churn_split
-│   ├── features.py                # graduated features (ADDONS, add_churn_features from nb 13)
+│   ├── features.py                # graduated features (ADDONS, add_churn_features nb 13,
+│   │                              # add_logit_features nb 14, add_knn_features nb 16)
+│   ├── design.py                  # tree_design(df): fixed-level 25-column matrix for notebooks 17-19
+│   │                              # (encoding plumbing, not a user concept)
 │   └── plots.py                   # plumbing-only plot helpers + graduated helpers
 ├── scripts/
 │   ├── fetch_markets.py           # yfinance + Ken French download -> data/markets/
@@ -289,8 +292,8 @@ time budget):
   installed. Built 2026-11-23 on notebook 14's model (setup rebuilds it via
   `add_logit_features` + the six-flag formula); no feature step since the
   inputs don't change; exam R02 Q6–Q8 (★Q6).
-- **16** KNN: standardization, KNN as a feature engine. Built 2026-11-24: §1 feature step (`add_knn_features`: `contract_num`, `is_fiber`), §2 z-scores + `knn_prob` by hand, §3 choosing K by CV on train, §4 leaky vs. out-of-fold KNN score stacked into the logistic formula; exam R03 Q1–Q3 (★Q1). After the user finishes it, graduate `add_knn_features` to `mlstats.features`.
-- **17** Trees: recursive partitioning, impurity, stopping/pruning.
+- **16** KNN: standardization, KNN as a feature engine. Built 2026-11-24: §1 feature step (`add_knn_features`: `contract_num`, `is_fiber`), §2 z-scores + `knn_prob` by hand, §3 choosing K by CV on train, §4 leaky vs. out-of-fold KNN score stacked into the logistic formula; exam R03 Q1–Q3 (★Q1). Answered 2026-11-29; `add_knn_features` graduated to `mlstats.features` (the user's code as written).
+- **17** Trees: recursive partitioning, impurity, stopping/pruning. Built 2026-11-29 for **two sittings** (the user's calendar: §1–2, then §3–4, with a "stop here for session 1" marker): §1 tree-specific feature step (`add_tree_features`: a monotone transform, which must change nothing, and a cross-column combination), §2 Gini/entropy and `best_split` by hand, then the same search inside each child vs. sklearn depth 2, §3 full tree vs. CV, `min_samples_leaf` sweep by CV (the one heavy step), `max_depth` and `ccp_alpha` shown pre-filled, §4 leaf rules, winner's curse on the top-3 leaves, test-once ledger vs. logistic 0.843 and KNN 0.837. Inputs come from `mlstats.design.tree_design`; the §1 features (`monthly_t`, `combo`) are an experiment and are **not** graduated or used downstream (notebooks 18-19 run on the 25 base columns). Exam appended to the open R03 as Q4–Q6 (★Q4); instability across bootstrap trees is exam-only (Q6), since bootstrapping by hand belongs to notebook 18.
 - **18** Bagging and random forest: variable importance, hyperparameters.
 - **19** Boosting: algorithm, XGBoost (install `xgboost` when building),
   regularization, hyperparameters with CV.

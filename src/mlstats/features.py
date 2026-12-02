@@ -25,6 +25,21 @@ def add_churn_features(df):
     return out
 
 
+def add_knn_features(df):
+    """Notebook 16's features: contract_num (1/2/3) and is_fiber. Returns a copy."""
+    out = df.copy()
+
+    contract_mapping = {
+        "Month-to-month" : 1,
+        "One year" : 2,
+        "Two year" : 3
+    }
+
+    out["contract_num"] = out["Contract"].map(contract_mapping).fillna(0)   # your numeric coding of Contract
+    out["is_fiber"] = np.where(out["InternetService"] == "Fiber optic", 1, 0)       # 1 if InternetService == "Fiber optic", else 0
+    return out
+
+
 def add_logit_features(df):
     """Notebook 14's features: log_tenure and six 0/1 add-on flags (<addon>_yes). Returns a copy."""
     out = df.copy()
