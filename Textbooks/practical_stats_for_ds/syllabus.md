@@ -12,8 +12,8 @@ notebook filename next to the checked item so this doubles as an index.
 
 ## Status
 
-- **Current:** Notebook 16 (KNN) answered and reviewed (2026-11-29). Notebook 17 (trees) is built and not yet started; its calendar plan is two sittings, §1–2 (features, impurity by hand, recursive partitioning) then §3–4 (stopping/pruning, overfitting picture, ledger). Next: notebook 17, then 18 (bagging §1, random forest §2, importance and hyperparameters).
-- **Open review notebooks:** `reviews/R01_regression-diagnostics.ipynb` (Q1–Q8; ★Q6, ★Q8 required, all unanswered; review scheduled Sun Nov 29) and `reviews/R03_knn-and-feature-engines.ipynb` (Q1–Q3 from notebook 16, Q4–Q6 from notebook 17; ★Q1 and ★Q4 required). R02 is closed (★Q3, ★Q4, ★Q6 answered and reviewed 2026-11-24; its unstarred questions are optional, for the April sprint).
+- **Current:** Notebook 16 (KNN) answered and reviewed (2026-11-29). Notebook 17 (trees) is in progress: §1–2 (features, impurity by hand, recursive partitioning) are filled in; §3–4 (stopping/pruning, overfitting picture, ledger) are the second sitting. Next: finish notebook 17, then 18 (bagging §1, random forest §2, importance and hyperparameters).
+- **Open review notebook:** `reviews/R03_knn-and-feature-engines.ipynb` (Q1–Q3 from notebook 16, Q4–Q6 from notebook 17; ★Q1 and ★Q4 required). R02 is closed (★Q3, ★Q4, ★Q6 answered and reviewed 2026-11-24; its unstarred questions are optional, for the April sprint). R01 is closed (★Q6, ★Q8 reviewed 2026-12-02; its unstarred questions are optional, for the April sprint).
 - **Log:**
   - 2026-10-29: repo refactored to project mode (see CLAUDE.md)
   - 2026-11-02: notebook 10 exam Q1-Q5 reviewed (weakest: Q3 omitted-variable-bias direction, Q4 mediator vs. confounder, Q5 centering)
@@ -24,6 +24,7 @@ notebook filename next to the checked item so this doubles as an index.
   - 2026-11-24: R02 ★Q3, ★Q4, ★Q6 answered and reviewed (weakest: Q3 relative % vs percentage points, Q4 collinearity blamed for an OLS-vs-logistic gap). Q1, Q2, Q5, Q7, Q8 unanswered (optional).
   - 2026-11-24: notebook 16 built (feature step `add_knn_features`, KNN by hand + z-scores, choosing K by CV, leaky vs. out-of-fold KNN feature); exam R03 Q1–Q3 (★Q1). R02 closed. Advisor reviewed the plan; fixes folded in.
   - 2026-11-29: notebook 16 answered and reviewed (weakest: z-scoring undoes any shift/rescale of a column so the coding barely mattered; K = 1 in-sample is the row voting for itself; misread the stacking gain as 0.046 when it was 0.0046, and read the leaky coefficient as extra information when it is the leak). `add_knn_features` graduated to `mlstats.features`. Notebook 17 built (tree-specific feature step, Gini/entropy and `best_split` by hand with recursion, stopping by CV on `min_samples_leaf`, pruning table, leaf rules + winner's curse, ledger); new plumbing module `mlstats.design.tree_design`; exam appended to R03 as Q4–Q6 (★Q4). Advisor reviewed the plan (feature step, exam overlap and redundant dummies fixed).
+  - 2026-12-02: R01 ★Q6, ★Q8 reviewed (weakest: Naive Bayes overshoot comes from within-class dependence, overconfident probabilities vs. good ranking; predictive weight is not a causal effect).
 
 ## How this gets used
 
