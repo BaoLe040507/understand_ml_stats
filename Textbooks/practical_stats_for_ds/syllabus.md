@@ -12,8 +12,8 @@ notebook filename next to the checked item so this doubles as an index.
 
 ## Status
 
-- **Current:** Notebook 17 (trees) answered and reviewed (2026-12-06; all four sections filled in). Next: notebook 18 (bagging §1, random forest §2, importance and hyperparameters), with its exam starting R04.
-- **Open review notebook:** none. R03 (`reviews/R03_knn-and-feature-engines.ipynb`: Q1–Q3 from notebook 16, Q4–Q6 from notebook 17) is closed (★Q1 and ★Q4 answered and reviewed 2026-12-06; its unstarred questions are optional, for the April sprint). The next exam starts R04. R02 is closed (★Q3, ★Q4, ★Q6 answered and reviewed 2026-11-24; its unstarred questions are optional, for the April sprint). R01 is closed (★Q6, ★Q8 reviewed 2026-12-02; its unstarred questions are optional, for the April sprint).
+- **Current:** Notebook 18 (bagging, random forest, permutation importance, OOB tuning) answered and reviewed (2026-12-26; all four sections filled in). Next: notebook 19 (boosting; install `xgboost` when building), with its exam starting R05.
+- **Open review notebook:** none. R04 (`reviews/R04_forests-and-importance.ipynb`: Q1–Q3 from notebook 18) is closed (★Q1 answered and reviewed 2026-12-26; Q2 and Q3 are optional, for the April sprint). The next exam starts R05. R03 (`reviews/R03_knn-and-feature-engines.ipynb`: Q1–Q3 from notebook 16, Q4–Q6 from notebook 17) is closed (★Q1 and ★Q4 answered and reviewed 2026-12-06; its unstarred questions are optional, for the April sprint). R02 is closed (★Q3, ★Q4, ★Q6 answered and reviewed 2026-11-24; its unstarred questions are optional, for the April sprint). R01 is closed (★Q6, ★Q8 reviewed 2026-12-02; its unstarred questions are optional, for the April sprint).
 - **Log:**
   - 2026-10-29: repo refactored to project mode (see CLAUDE.md)
   - 2026-11-02: notebook 10 exam Q1-Q5 reviewed (weakest: Q3 omitted-variable-bias direction, Q4 mediator vs. confounder, Q5 centering)
@@ -26,6 +26,8 @@ notebook filename next to the checked item so this doubles as an index.
   - 2026-11-29: notebook 16 answered and reviewed (weakest: z-scoring undoes any shift/rescale of a column so the coding barely mattered; K = 1 in-sample is the row voting for itself; misread the stacking gain as 0.046 when it was 0.0046, and read the leaky coefficient as extra information when it is the leak). `add_knn_features` graduated to `mlstats.features`. Notebook 17 built (tree-specific feature step, Gini/entropy and `best_split` by hand with recursion, stopping by CV on `min_samples_leaf`, pruning table, leaf rules + winner's curse, ledger); new plumbing module `mlstats.design.tree_design`; exam appended to R03 as Q4–Q6 (★Q4). Advisor reviewed the plan (feature step, exam overlap and redundant dummies fixed).
   - 2026-12-02: R01 ★Q6, ★Q8 reviewed (weakest: Naive Bayes overshoot comes from within-class dependence, overconfident probabilities vs. good ranking; predictive weight is not a causal effect).
   - 2026-12-06: notebook 17 answered and reviewed (weakest: graded own predictions wrongly twice, mixing up `min_samples_leaf=100` with 100 leaves (35 leaves) and calling a 3.8-point train-to-test drop "within 2 points"; reasoned that close train and CV AUC protects the top-3 leaves, when the winner's curse comes from selecting by max rate; tree beat by logistic 0.8314 vs 0.8428, with only 34 distinct test probabilities). R03 ★Q1 and ★Q4 reviewed (weakest: Q1 z-scoring a rare binary column inflates its weight (SeniorCitizen flip = 2.7 SD, about 6.6x a 10-month tenure gap) and z-scoring dummies swamps numerics; Q4 choose leaf size by max CV AUC and not smallest train-CV gap, and a leaf of 3 churners is a selected result). R03 closed.
+  - 2026-12-24: notebook 18 built (bagging by hand with OOB, random forest vs. bagging, permutation importance by hand, OOB sweep and the ledger); exam R04 Q1–Q3 (★Q1). Advisor tool unavailable this session; plan self-reviewed against CLAUDE.md.
+  - 2026-12-26: notebook 18 answered and reviewed (weakest: a stale `oob` matrix from an earlier buggy loop produced wrong §1 numbers until cell 4 was re-run; impurity importance is total impurity reduction on training rows, not class mix; the joint shuffle of correlated columns exceeds the sum of single drops; forest +0.0015 AUC over the logistic is within noise, so check with a paired bootstrap). R04 ★Q1 reviewed (variance share at B = 1,000 is 0.68 + 0.32/1,000, the floor ρσ²). R04 closed.
 
 ## How this gets used
 
@@ -143,9 +145,9 @@ Supplementary (not in the book, flagged in the notebooks): omitted-variable-bias
   - [x] Recursive Partitioning Algorithm — `notebooks/ch06_statistical_ml/17_decision-trees.ipynb` · churn §2 (`best_split` by hand, then the same search inside each child vs. sklearn depth 2)
   - [x] Measuring Homogeneity or Impurity — `notebooks/ch06_statistical_ml/17_decision-trees.ipynb` · churn §2 (Gini and entropy by hand once)
   - [x] Stopping the Tree from Growing — `notebooks/ch06_statistical_ml/17_decision-trees.ipynb` · churn §3 (full tree vs. CV, `min_samples_leaf` sweep, `ccp_alpha` pruning table; leaf rules and winner's curse in §4; impurity-importance bias on a noise column in R03 Q5)
-- [ ] Bagging and the Random Forest — *planned: notebook 18 · churn*
-  - [ ] Variable Importance — *planned: notebook 18 · churn*
-  - [ ] Hyperparameters — *planned: notebook 18 · churn*
+- [x] Bagging and the Random Forest — `notebooks/ch06_statistical_ml/18_bagging-random-forest.ipynb` · churn §1–2 (answered and reviewed 2026-12-26; exam R04 Q1–Q3, ★Q1 reviewed; bootstrap loop and OOB by hand, forest vs. bagging via `max_features`)
+  - [x] Variable Importance — `notebooks/ch06_statistical_ml/18_bagging-random-forest.ipynb` · churn §3 (`perm_drop` by hand, vs. impurity importance; duplicated-column importance in R04 Q2)
+  - [x] Hyperparameters — `notebooks/ch06_statistical_ml/18_bagging-random-forest.ipynb` · churn §4 (`min_samples_leaf` × `max_features` by OOB AUC, number of trees, test-once ledger; OOB failing on repeated rows in R04 Q3)
 - [ ] Boosting — *planned: notebook 19 · churn*
   - [ ] The Boosting Algorithm — *planned: notebook 19 · churn*
   - [ ] XGBoost — *planned: notebook 19 · churn*
